@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>互動影片切換示範</title>
+  <style>
+    body { text-align: center; background: #111; color: #fff; }
+    video { width: 80%; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>點擊影片畫面 → 播放下一段</h2>
+
+  <video id="myVideo" controls>
+    <source src="video1.mp4" type="video/mp4">
+    您的瀏覽器不支援影片播放
+  </video>
+
+  <script>
+    const video = document.getElementById("myVideo");
+    let switched = false; // 防止重複切換
+
+    video.addEventListener("click", () => {
+      if (!switched) {
+        switched = true;
+        video.src = "video2.mp4"; // 切換到下一段影片
+        video.load();             // 重新載入影片
+        video.play();             // 播放新影片
+      }
+    });
+  </script>
+</body>
+</html>
